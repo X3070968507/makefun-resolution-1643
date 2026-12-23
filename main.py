@@ -18,6 +18,8 @@ def validate(line: str) -> str:
     """Return the line unchanged, or raise if it breaks the gate rules."""
     if not line.strip():
         raise ValueError("entry line must not be blank")
+    if line != line.strip():
+        raise ValueError("entry line must not carry surrounding whitespace")
     if "\n" in line or "\r" in line:
         raise ValueError("entry must be a single line")
     if len(line) > MAX_CHARACTERS:
@@ -45,7 +47,9 @@ def output_path() -> Path:
 def main() -> None:
     line = validate(LINE)
     path = output_path()
-    path.write_text(line + "\n", encoding="utf-8")
+    # Write exactly the validated line, so the file's character count is
+    # the line's count with no trailing newline added on top.
+    path.write_text(line, encoding="utf-8")
     print(line)
 
 

@@ -22,6 +22,14 @@ class EntryLineTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate("   ")
 
+    def test_validate_rejects_surrounding_whitespace(self) -> None:
+        with self.assertRaises(ValueError):
+            validate(" " + LINE)
+
+    def test_validate_rejects_line_without_resolution(self) -> None:
+        with self.assertRaises(ValueError):
+            validate("I woke at five; then I went straight back to sleep.")
+
 
 if __name__ == "__main__":
     unittest.main()
