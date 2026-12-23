@@ -9,8 +9,8 @@ from pathlib import Path
 MAX_CHARACTERS = 160
 
 LINE = (
-    "My New Year's resolution was to wake up at 5 a.m. and exercise, "
-    "but by 5:01 my snooze button had already done more reps than I had."
+    "I resolved to wake at 5 a.m. and exercise; "
+    "by 5:01, my snooze button had done more reps than I had."
 )
 
 
@@ -22,6 +22,11 @@ def validate(line: str) -> str:
         raise ValueError("entry must be a single line")
     if len(line) > MAX_CHARACTERS:
         raise ValueError(f"entry is {len(line)} characters, over {MAX_CHARACTERS}")
+    lowered = line.lower()
+    if "resol" not in lowered:
+        raise ValueError("entry must name the resolution that was broken")
+    if ";" not in line:
+        raise ValueError("entry must pair the resolution with how it broke")
     return line
 
 
